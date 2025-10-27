@@ -107,5 +107,23 @@ namespace FantasyLeague.Infrastructure.Data.Common
 
             throw new Exception("No team or player found!");
         }
+
+        public async Task UpdateTeamScorings(Team team)
+        {
+            await Task.Delay(500);
+
+            if (IsTeamExisting(team))
+            {
+                var teamDetails = GetTeamByNameAsync(team.Name).Result;
+
+                teamDetails.Wins = team.Wins;
+                teamDetails.Losses = team.Losses;
+                teamDetails.Draws = team.Draws;
+
+                Console.WriteLine($"Updated {teamDetails.Name}'s Scores");
+            }
+
+            throw new Exception("No team found!");
+        }
     }
 }

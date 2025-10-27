@@ -10,6 +10,7 @@ namespace FantasyLeague.Infrastructure.Data.Common
         Task DeletePlayerAsync(Player player);
         Task<Team> GetTeamByNameAsync(string teamName);
         Task AddPlayerToTeam(Player player, Team team);
+        Task UpdateTeamScorings(Team team);
         Task<List<Team>> GetAllTeamsAsync();
         Task<List<Player>> GetAllPlayersAsync();
         bool IsPlayerExisting(Player player);
