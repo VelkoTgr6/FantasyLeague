@@ -1,10 +1,14 @@
-﻿namespace DraftKingsPreparationDay4
+﻿using FantasyLeague.ConsoleMenu;
+
+namespace DraftKingsPreparationDay4
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            var cm = new ConsoleMenu();
+            cm.StartAction(cm.MenuSelection());
+            
         }
     }
 }

@@ -17,14 +17,30 @@ namespace FantasyLeague.Core.MatchSimulation
             teamB = _teamB;
         }
 
-        public void DetermineScores()
+        public async Task MatchDetails()
+        {
+            await Task.Delay(50);
+
+            DetermineScores();
+            var scorrers = await UpdateRandomPlayerGoals();
+            await UpdateRandomScoringDetailsForTeams();
+
+            Console.WriteLine($"{teamA} [{scoreA}] - [{scoreB}] {teamB}");
+
+            foreach (var players in scorrers)
+            {
+                Console.Write($"{players.Key.Keys.ToString()} - {players.Value}    ");
+            }
+        }
+
+        private void DetermineScores()
         {
             scoreA = new Random().Next(10);
             scoreB = new Random().Next(10);
             //dictinary for returning team-score or list with scoresA,B
         }
 
-        public async Task UpdateRandomScoringDetailsForTeams()
+        private async Task UpdateRandomScoringDetailsForTeams()
         {
             await Task.Delay(50);
 
@@ -51,12 +67,14 @@ namespace FantasyLeague.Core.MatchSimulation
             await repository.UpdateTeamScorings(secondTeam);
         }
 
-        public async Task UpdateRandomPlayerGoals()
+        private async Task<Dictionary<Dictionary<string,string>,int>> UpdateRandomPlayerGoals()
         {
             await Task.Delay(50);
 
             var firstTeam = repository.GetTeamByNameAsync(teamA.Name).Result;
             var secondTeam = repository.GetTeamByNameAsync(teamB.Name).Result;
+
+            Dictionary<Dictionary<string,string>,int> MatchScorrers = new Dictionary<Dictionary<string, string>,int>();
 
             if (scoreA > scoreB)
             {
@@ -70,6 +88,13 @@ namespace FantasyLeague.Core.MatchSimulation
 
                     teamScore -= rndGoals;
                     player.GoalsScored += rndGoals;
+
+                    var playerAndTeam = new Dictionary<string, string>
+                    {
+                        {player.Name,teamA.Name},
+                    };
+
+                    MatchScorrers.Add(playerAndTeam, rndGoals);
                 }
             }
             else if (scoreB > scoreA)
@@ -84,6 +109,13 @@ namespace FantasyLeague.Core.MatchSimulation
 
                     teamScore -= rndGoals;
                     player.GoalsScored += rndGoals;
+
+                    var playerAndTeam = new Dictionary<string, string>
+                    {
+                        {player.Name,teamB.Name},
+                    };
+
+                    MatchScorrers.Add(playerAndTeam, rndGoals);
                 }
             }
             else
@@ -103,8 +135,23 @@ namespace FantasyLeague.Core.MatchSimulation
                     teamScore -= rndGoals;
                     player.GoalsScored += rndGoals;
                     player2.GoalsScored += rndGoals2;
+
+                    var playerAndTeam = new Dictionary<string, string>
+                    {
+                        {player.Name,teamA.Name},
+                    };
+
+                    var playerAndTeam2 = new Dictionary<string, string>
+                    {
+                        {player.Name,teamB.Name},
+                    };
+
+                    MatchScorrers.Add(playerAndTeam, rndGoals);
+                    MatchScorrers.Add(playerAndTeam2, rndGoals);
                 }
             }
+
+            return MatchScorrers;
         }
         
     }
