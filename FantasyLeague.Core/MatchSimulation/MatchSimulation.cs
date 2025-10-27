@@ -1,6 +1,5 @@
 ﻿using FantasyLeague.Infrastructure.Data.Common;
 using FantasyLeague.Infrastructure.Data.Models;
-using System.Runtime.InteropServices;
 
 namespace FantasyLeague.Core.MatchSimulation
 {
